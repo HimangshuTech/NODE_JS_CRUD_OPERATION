@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Update Details</title>
+  <link rel="stylesheet" href="/style.css"> <!-- optional external CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 30px;
+    }
+
+    .card {
+      max-width: 520px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 15px;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      box-sizing: border-box;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-save {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .btn-cancel {
+      background: #6c757d;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Update Details</h1>
+
+    <!-- server should render this view with `user` object -->
+    <!-- e.g. res.render('edit', { user: rows[0] }) -->
+
+    <form action="/update/<%= user.id %>" method="post">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required value="<%= user ? user.name : '' %>">
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required value="<%= user ? user.email : '' %>">
+
+      <div class="actions">
+        <button type="submit" class="btn btn-save">Save Changes</button>
+        <a href="/readData" class="btn-cancel">Cancel</a>
+      </div>
+    </form>
+  </div>
+</body>
+
+</html>

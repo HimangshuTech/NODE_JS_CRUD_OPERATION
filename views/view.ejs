@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Registered Users</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .card {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 15px 20px;
+      width: 250px;
+      text-align: center;
+      position: relative;
+    }
+    .card h3 {
+      margin: 10px 0 5px;
+    }
+    .card p {
+      margin: 5px 0 15px;
+      color: #555;
+    }
+    .btn {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 0 5px;
+      color: #fff;
+    }
+    .edit-btn { background-color: #4CAF50; }
+    .delete-btn { background-color: #f44336; }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">All Registered Users</h2>
+  <div class="container">
+    <% data.forEach((item) => { %>
+      <div class="card">
+        <h3><%= item.name %></h3>
+        <p><%= item.email %></p>
+        <form action="/edit/<%= item.id %>" method="get" style="display:inline;">
+          <button type="submit" class="btn edit-btn">Edit</button>
+        </form>
+        <form action="/delete/<%= item.id %>" method="post" style="display:inline;">
+          <button type="submit" class="btn delete-btn">Delete</button>
+        </form>
+      </div>
+    <% }) %>
+  </div>
+</body>
+</html>
